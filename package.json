@@ -1,0 +1,55 @@
+{
+  "name": "@zunstar/flow",
+  "version": "0.1.0-alpha.5",
+  "description": "Local video production MCP for AI agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "22.x || 24.x || 26.x"
+  },
+  "bin": {
+    "juns-flow": "start.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4"
+  },
+  "files": [
+    "start.mjs",
+    "uv-wheels.json",
+    "uv.lock",
+    "pyproject.toml",
+    "juns_flow.py",
+    "hands.py",
+    "chrome_preview.py",
+    "install_local.py",
+    "loudnorm.py",
+    "make_sfx.py",
+    "skills",
+    "HANDS.md",
+    "platform.mjs",
+    "juns_platform.py",
+    "browser_client.py",
+    "SECURITY.md",
+    "README.ko.md"
+  ],
+  "os": [
+    "darwin",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zunstar/juns-flow.git"
+  },
+  "homepage": "https://github.com/zunstar/juns-flow#readme",
+  "bugs": {
+    "url": "https://github.com/zunstar/juns-flow/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  }
+}

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "$(/usr/bin/sw_vers -productVersion)" in
+  27|27.*) ;;
+  *) echo 'JUNS Flow requires macOS 27.' >&2; exit 1 ;;
+esac
+case "${1:-}" in
+ setup)
+  command -v uv >/dev/null || { echo 'Install uv first' >&2; exit 1; }
+  command -v ffmpeg >/dev/null || { echo 'Install FFmpeg first' >&2; exit 1; }
+  uv sync --locked --python 3.15
+  if [ "${2:-}" = "--pipe" ]; then
+    cargo build --release --manifest-path chrome-pipe/Cargo.toml --target-dir chrome-pipe/target
+  fi
+  .venv/bin/python juns_flow.py doctor
+  exec .venv/bin/python install_local.py ;;
+ *) exec .venv/bin/python juns_flow.py "$@" ;;
+esac
