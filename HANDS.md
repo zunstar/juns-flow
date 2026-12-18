@@ -1,12 +1,8 @@
-# JUNS Flow
+# Google Flow 탭 연결
 
-## 공통 브라우저 연결
+1. [JUNS Browser 설치 안내](https://github.com/zunstar/juns-browser#한국어)를 따라 Chrome 확장과 MCP 서버를 연결하세요. Flow Music과 같은 연결을 사용합니다.
+2. 작업할 Google Flow 탭마다 강아지 아이콘을 누르세요. 기존 Google Labs의 Flow 경로와 `https://flow.google.com`을 지원합니다.
+3. `flow_tabs()`로 번호를 확인한 뒤 `flow_inspect(tab=7)`처럼 요청하세요. 숫자 7은 예시입니다. 승인한 Flow 탭이 하나면 번호를 생략할 수 있습니다.
+4. 입력과 클릭에도 같은 `tab` 번호와 해당 탭의 최신 `snapshot`을 사용하세요. 탭을 새로고침하거나 이동하면 다시 승인하세요.
 
-JUNS Browser가 Chrome 연결을 담당합니다. 영상과 음악 제작 앱은 별도 확장을 설치하거나 등록하지 않습니다. 처음 한 번만 사용하는 AI 앱에 맞는 명령을 실행하세요. 파일 경로는 실제 로컬 배포 파일 위치로 바꿉니다.
-
-```sh
-codex mcp add juns-browser -- npx -y --package="/path/zunstar-browser-0.1.0-alpha.2.tgz" juns-browser
-claude mcp add --scope user juns-browser -- npx -y --package="/path/zunstar-browser-0.1.0-alpha.2.tgz" juns-browser
-```
-
-앱을 다시 시작한 뒤 Chrome의 chrome://extensions에서 개발자 모드를 켜고 압축해제된 확장 프로그램 로드로 홈 폴더의 `.juns-browser/runtime/packages/extension`을 선택합니다. 사용하려는 HTTPS 탭에서 JUNS Browser 아이콘을 눌러 ON을 확인합니다. 같은 제품의 탭은 하나만 승인하세요. 아이콘을 다시 누르거나 주소가 바뀌면 해제됩니다. 기존 개별 확장은 자동 이전하지 않습니다. AI 앱에 JUNS Browser가 연결돼 있어도 Chrome 탭 승인은 별도입니다.
+탭을 여러 개 열어도 생성 간격과 크레딧 승인 범위는 유지하세요. 제출 결과가 불명확하면 다시 누르지 말고 결과를 먼저 확인하세요.

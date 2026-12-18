@@ -8,13 +8,15 @@
 
 컴퓨터에 있는 MP4 클립에 자막과 소리를 넣어 세로 영상으로 만듭니다.
 
+JUNS Browser 없이 로컬 영상을 편집할 수 있습니다. Google Flow를 조작할 때만 Browser를 연결하세요. `production_guide("producer")`에 12초 영상 예시가 있습니다. 새 Flow 주소를 사용할 때는 JUNS Browser 확장을 0.3.0 이상으로 업데이트하세요.
+
 ![막차 영상에서 뽑은 정류장, 달빛이 비친 강, 노을 진 하늘 장면과 한국어 자막](docs/screenshots/last-bus-ko.jpg)
 
 *〈막차〉는 3초짜리 클립 세 개와 JUNS Flow Music의 리듬 스케치를 합친 9초 영상입니다. 위 장면은 720×1280 MP4에서 추출했습니다.*
 
 ### 알파 설치
 
-아래 명령 중 사용하는 AI 앱에 맞는 한 줄만 실행하고 앱을 다시 시작하세요. npm 공개 전에는 아래 로컬 파일 설치 방법을 사용하세요.
+아래 명령 중 사용하는 AI 앱에 맞는 한 줄만 실행하고 앱을 다시 시작하세요.
 
 ```sh
 codex mcp add juns-flow -- npx -y @zunstar/flow@alpha
@@ -43,14 +45,14 @@ AI에게 장면을 설명하고, 내 컴퓨터에서 세로 영상을 편집하�
 
 개발판은 Node.js 26 LTS(기존 22·24 LTS도 지원)과 전달받은 tgz 한 개가 필요합니다. 로컬 파일을 쓰는 방법입니다.
 아래 경로를 실제 파일의 절대 경로로 바꾸고 사용하는 앱의 한 줄만 실행하세요.
-Windows에서는 C:/Downloads/zunstar-flow-0.1.0-alpha.6.tgz 같은 경로를 사용하세요.
+Windows에서는 C:/Downloads/zunstar-flow-0.3.0.tgz 같은 경로를 사용하세요.
 
 ```sh
-claude mcp add --scope user juns-flow -- npx -y --package="/path/zunstar-flow-0.1.0-alpha.6.tgz" juns-flow
+claude mcp add --scope user juns-flow -- npx -y --package="/path/zunstar-flow-0.3.0.tgz" juns-flow
 ```
 
 ```sh
-codex mcp add juns-flow -- npx -y --package="/path/zunstar-flow-0.1.0-alpha.6.tgz" juns-flow
+codex mcp add juns-flow -- npx -y --package="/path/zunstar-flow-0.3.0.tgz" juns-flow
 ```
 
 등록 후 AI 앱을 다시 시작하세요. npx가 재실행할 때 필요하므로 tgz는 보관하세요.
@@ -58,7 +60,7 @@ codex mcp add juns-flow -- npx -y --package="/path/zunstar-flow-0.1.0-alpha.6.tg
 초기 다운로드로 연결 시간이 초과되면 같은 npx 명령 끝에 doctor를 붙여 먼저 설치를 마치세요.
 
 ```sh
-npx -y --package="/path/zunstar-flow-0.1.0-alpha.6.tgz" juns-flow doctor
+npx -y --package="/path/zunstar-flow-0.3.0.tgz" juns-flow doctor
 ```
 
 Chrome 연결은 [JUNS Browser](HANDS.md)를 한 번 설치하면 됩니다.
@@ -80,7 +82,7 @@ node init.mjs
 
 1. 사용 중인 AI 앱을 다시 시작합니다.
 2. Chrome 조작이 필요하면 JUNS Browser를 설치하세요.
-3. Google Flow 탭에서 JUNS Browser 아이콘을 누르고 AI에게 “juns-flow의 doctor와 flow_inspect로 연결만 확인해 줘”라고 요청하세요.
+3. 작업할 Google Flow 탭마다 JUNS Browser 아이콘을 누르세요. AI에게 “flow_tabs로 승인한 탭을 보여 줘”라고 요청한 뒤, 원하는 탭 번호로 화면 확인을 요청하세요.
 
 Node.js 없이도 macOS에서 `./juns-flow setup`, Windows에서 `.\juns-flow.cmd setup`으로 같은 등록을 실행할 수 있습니다.
 Windows는 실기 검증 전입니다.
@@ -190,6 +192,8 @@ work/coffee 폴더에 01.mp4와 02.mp4를 복사하고 아래 내용을 story.js
 
 Turn local MP4 clips into a vertical video with captions and audio. Google Flow is optional. This project is independent of Google.
 
+Edit local clips independently. Only Chrome automation needs JUNS Browser. Use extension 0.3.0 or newer for the new Flow origin. See `production_guide("producer")` for a 12-second storyboard.
+
 ![Three captioned frames from Last Bus showing a bus stop, a moonlit river and a sunset](docs/screenshots/last-bus-en.jpg)
 
 *Last Bus combines three 3-second clips with a rhythm sketch from JUNS Flow Music. These frames come from the rendered 9-second MP4 at 720 × 1280.*
@@ -209,7 +213,7 @@ codex mcp add juns-flow -- npx -y @zunstar/flow@alpha
 claude mcp add --scope user juns-flow -- npx -y @zunstar/flow@alpha
 ```
 
-For other local stdio clients, use command `npx` and arguments `["-y", "@zunstar/flow@alpha"]`. If the alpha is not yet available, run `npm pack --ignore-scripts` in a source checkout and replace `npx -y @zunstar/flow@alpha` with `npx -y --package="/absolute/path/zunstar-flow-0.1.0-alpha.6.tgz" juns-flow`.
+For other local stdio clients, use command `npx` and arguments `["-y", "@zunstar/flow@alpha"]`. If the alpha is not yet available, run `npm pack --ignore-scripts` in a source checkout and replace `npx -y @zunstar/flow@alpha` with `npx -y --package="/absolute/path/zunstar-flow-0.3.0.tgz" juns-flow`.
 
 ### Try a local demo
 
@@ -221,4 +225,4 @@ The demo renders a four-second MP4. Start with `production_guide` and `create_pr
 
 ### Optional browser access
 
-Install [JUNS Browser](https://github.com/zunstar/juns-browser) once for both apps. Open the service in Chrome and click the JUNS Browser icon on one tab per service. Click again to revoke. Local editing works without Chrome. Never share sensitive tabs. Your AI provider may receive tool results. Confirm credit usage before generating content.
+Install [JUNS Browser](https://github.com/zunstar/juns-browser) once for both apps. Approve each target tab with the Chrome toolbar icon. Call `flow_tabs()` and pass the chosen `tab` to `flow_inspect`, `flow_fill` and `flow_click`. You can omit the ID when only one matching tab is approved. Click again to revoke. Local editing works without Chrome. Never share sensitive tabs. Your AI provider may receive tool results. Confirm credit usage before generating content.

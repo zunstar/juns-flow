@@ -187,7 +187,7 @@ def pipe_binary():
 
 @mcp.tool()
 def preview(name: str, filename: str) -> str:
-    """Open one local render in a temporary Chrome profile. Close the window manually unless using the optional macOS Rust build."""
+    """Open a temporary Chrome window only when the user explicitly requests a preview window. Close it manually unless using the optional macOS Rust build."""
     if not re.fullmatch(r"render-[a-f0-9]{10}\.mp4", filename):
         raise ValueError("Choose an output from status")
     movie = folder(name)/filename

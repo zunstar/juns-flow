@@ -1,6 +1,6 @@
 {
   "name": "@zunstar/flow",
-  "version": "0.1.0-alpha.6",
+  "version": "0.3.0",
   "description": "Local video production MCP for AI agents",
   "license": "MIT",
   "type": "module",
